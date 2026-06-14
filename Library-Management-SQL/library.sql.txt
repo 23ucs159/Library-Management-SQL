@@ -1,0 +1,96 @@
+-- =====================================
+-- LIBRARY MANAGEMENT SYSTEM (SQL PROJECT)
+-- =====================================
+
+-- Use database
+USE librarydb;
+
+-- ======================
+-- CREATE TABLES
+-- ======================
+
+CREATE TABLE books (
+    book_id INT PRIMARY KEY,
+    title VARCHAR(100),
+    author VARCHAR(100),
+    category VARCHAR(50)
+);
+
+CREATE TABLE members (
+    member_id INT PRIMARY KEY,
+    name VARCHAR(100),
+    phone VARCHAR(15)
+);
+
+CREATE TABLE borrow (
+    borrow_id INT PRIMARY KEY,
+    member_id INT,
+    book_id INT,
+    borrow_date DATE,
+    return_date DATE
+);
+
+-- ======================
+-- INSERT DATA
+-- ======================
+
+INSERT INTO books VALUES
+(1, 'Python Basics', 'John Smith', 'Programming'),
+(2, 'SQL Mastery', 'David Lee', 'Database'),
+(3, 'Data Science', 'Sarah Kim', 'AI');
+
+INSERT INTO members VALUES
+(1, 'Arun', '9876543210'),
+(2, 'Meena', '9123456780');
+
+INSERT INTO borrow VALUES
+(1, 1, 2, '2026-06-10', NULL),
+(2, 2, 1, '2026-06-12', '2026-06-13');
+
+-- ======================
+-- BASIC QUERIES
+-- ======================
+
+-- View all books
+SELECT * FROM books;
+
+-- View all members
+SELECT * FROM members;
+
+-- View all borrow records
+SELECT * FROM borrow;
+
+-- ======================
+-- JOIN QUERY (MAIN PROJECT QUERY)
+-- ======================
+
+SELECT 
+    m.name,
+    b.title,
+    br.borrow_date,
+    br.return_date
+FROM borrow br
+JOIN members m ON br.member_id = m.member_id
+JOIN books b ON br.book_id = b.book_id;
+
+-- ======================
+-- ANALYTICS QUERIES
+-- ======================
+
+-- Currently borrowed books (not returned yet)
+SELECT * 
+FROM borrow
+WHERE return_date IS NULL;
+
+-- Total number of borrow records
+SELECT COUNT(*) AS total_borrowed_books
+FROM borrow;
+
+-- Book wise borrow count
+SELECT 
+    b.title,
+    COUNT(*) AS total_borrows
+FROM borrow br
+JOIN books b ON br.book_id = b.book_id
+GROUP BY b.title;
+show tables;
